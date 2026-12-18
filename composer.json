@@ -1,0 +1,10 @@
+{
+    "name": "abitech/abiassist-backend",
+    "description": "Backend API de AbiAssist",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "google/cloud-firestore": "^1.50",
+        "firebase/php-jwt": "^7.0"
+    }
+}

@@ -1,0 +1,9 @@
+
+/vendor/
+/.env
+/.env.*
+!/.env.example
+serviceAccountKey.json
+*.log
+/secrets/
+/test_firestore.php
