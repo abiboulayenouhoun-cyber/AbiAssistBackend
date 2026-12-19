@@ -1,28 +1,26 @@
 
 FROM php:8.3-cli
 
-# Installer les outils de compilation et Composer
+# Installer les outils nécessaires
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     unzip \
-    $PHPIZE_DEPS \
-    && pecl install grpc \
-    && docker-php-ext-enable grpc \
-    && apt-get purge -y --auto-remove $PHPIZE_DEPS \
     && rm -rf /var/lib/apt/lists/*
 
+# Installer Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /app
 
 COPY composer.json composer.lock ./
 
-# gRPC est maintenant installé : plus besoin d'ignorer cette extension.
+# Installer les dépendances sans compiler gRPC
 RUN composer install \
     --no-dev \
     --prefer-dist \
     --no-interaction \
-    --optimize-autoloader
+    --optimize-autoloader \
+    --ignore-platform-req=ext-grpc
 
 COPY . .
 
