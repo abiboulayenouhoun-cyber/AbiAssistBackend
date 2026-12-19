@@ -46,8 +46,12 @@ try {
         ]
     ]);
 
-} catch (Throwable $e) {
-    error_log($e->getMessage());
+}  catch (Throwable $e) {
+
+    error_log("REGISTER ERROR: " . get_class($e));
+    error_log("REGISTER MESSAGE: " . $e->getMessage());
+    error_log("REGISTER FILE: " . $e->getFile());
+    error_log("REGISTER LINE: " . $e->getLine());
 
     jsonResponse(500, [
         'success' => false,
