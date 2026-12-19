@@ -20,7 +20,8 @@ RUN composer install \
     --no-dev \
     --prefer-dist \
     --no-interaction \
-    --optimize-autoloader
+    --optimize-autoloader \
+    --ignore-platform-req=ext-grpc
 
 # Copier le backend
 COPY . .
