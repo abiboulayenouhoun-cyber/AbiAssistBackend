@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../../config/firebase.php';
+require_once __DIR__ . '/FirestoreRestService.php';
 
 class FirestoreService
 {
@@ -8,49 +8,25 @@ class FirestoreService
 
     public function __construct()
     {
-        $this->db = getFirestore();
+        $this->db = new FirestoreRestService();
     }
 
     public function findUserByEmail(string $email)
     {
-        $documents = $this->db
-            ->collection('users')
-            ->where('email', '=', $email)
-            ->limit(1)
-            ->documents();
-
-        foreach ($documents as $document) {
-            if ($document->exists()) {
-                return [
-                    'id' => $document->id(),
-                    ...$document->data()
-                ];
-            }
-        }
-
-        return null;
+        return $this->db->findDocumentByField(
+            'users',
+            'email',
+            $email
+        );
     }
 
     public function createUser(array $data): string
     {
-        $document = $this->db
-            ->collection('users')
-            ->add($data);
-
-        return $document->id();
+        return $this->db->createDocument('users', $data);
     }
 
     public function getUser(string $uid)
     {
-        $document = $this->db
-            ->collection('users')
-            ->document($uid)
-            ->snapshot();
-
-        if (!$document->exists()) {
-            return null;
-        }
-
-        return $document->data();
+        return $this->db->getDocument('users', $uid);
     }
 }

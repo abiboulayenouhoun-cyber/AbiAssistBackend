@@ -4,7 +4,8 @@
     "type": "project",
     "require": {
         "php": "^8.2",
-        "google/cloud-firestore": "^1.50",
-        "firebase/php-jwt": "^7.0"
+        "firebase/php-jwt": "^7.0",
+        "google/auth": "1.56.1",
+        "guzzlehttp/guzzle": "8.8.1"
     }
 }
