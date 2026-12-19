@@ -1,34 +1,32 @@
 
 FROM php:8.3-cli
 
-# Installer les outils nécessaires
+# Installer les outils de compilation et Composer
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     unzip \
+    $PHPIZE_DEPS \
+    && pecl install grpc \
+    && docker-php-ext-enable grpc \
+    && apt-get purge -y --auto-remove $PHPIZE_DEPS \
     && rm -rf /var/lib/apt/lists/*
 
-# Installer Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /app
 
-# Copier les fichiers Composer
 COPY composer.json composer.lock ./
 
-# Installer les dépendances
+# gRPC est maintenant installé : plus besoin d'ignorer cette extension.
 RUN composer install \
     --no-dev \
     --prefer-dist \
     --no-interaction \
-    --optimize-autoloader \
-    --ignore-platform-req=ext-grpc
+    --optimize-autoloader
 
-# Copier le backend
 COPY . .
 
-# Port Render
 ENV PORT=10000
 EXPOSE 10000
 
-# Démarrer l'API
 CMD ["sh", "-c", "php -S 0.0.0.0:${PORT:-10000} -t public public/index.php"]
