@@ -7,7 +7,7 @@ $method = $_SERVER['REQUEST_METHOD'];
 
 try {
 
-    // Utilisateur authentifié depuis le JWT.
+    // Utilisateur authentifiÃ© depuis le JWT.
     $uid = AuthMiddleware::getUserId();
 
     $db = new FirestoreRestService();
@@ -77,7 +77,7 @@ try {
             $data[$table] = $body['data'][$table];
         }
 
-        // Vérification de la taille.
+        // VÃ©rification de la taille.
         $json = json_encode($data);
 
         if ($json === false || strlen($json) > 10425760) {
@@ -87,10 +87,10 @@ try {
             ]);
         }
 
-        // Date UTC générée par le serveur.
+        // Date UTC gÃ©nÃ©rÃ©e par le serveur.
         $updatedAt = gmdate('Y-m-d\TH:i:s\Z');
 
-        // Remplacement intégral de la sauvegarde.
+        // Remplacement intÃ©gral de la sauvegarde.
         $db->setDocument('user_data', $uid, [
             'data' => $data,
             'updatedAt' => $updatedAt

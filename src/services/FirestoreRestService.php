@@ -59,7 +59,7 @@ class FirestoreRestService
             return ['mapValue' => ['fields' => $fields]];
         }
 
-        throw new InvalidArgumentException('Type de donnée Firestore non pris en charge.');
+        throw new InvalidArgumentException('Type de donnÃƒÂ©e Firestore non pris en charge.');
     }
 
     private function decodeValue(array $value)
