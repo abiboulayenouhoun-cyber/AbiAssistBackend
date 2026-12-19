@@ -1,4 +1,3 @@
-
 <?php
 
 require_once __DIR__ . '/../../src/services/FirestoreRestService.php';
