@@ -15,7 +15,15 @@ class AuthMiddleware
             );
         }
 
-        $header = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
+        $header = $_SERVER['HTTP_AUTHORIZATION']
+    ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION']
+    ?? '';
+
+if ($header === '') {
+    error_log('AUTH DEBUG: Authorization header absent.');
+} else {
+    error_log('AUTH DEBUG: Authorization header reçu.');
+}
 
         if (!preg_match('/Bearer\s+(.+)/i', $header, $matches)) {
             jsonResponse(401, [
