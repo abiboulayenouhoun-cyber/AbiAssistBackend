@@ -48,7 +48,8 @@ $routes = [
     '/api/register' => __DIR__ . '/endpoints/register.php',
     '/api/login'    => __DIR__ . '/endpoints/login.php',
     '/api/user'     => __DIR__ . '/endpoints/user.php',
-    '/api/sync'     => __DIR__ . '/endpoints/sync.php'
+    '/api/sync'     => __DIR__ . '/endpoints/sync.php',
+    '/api/chat' => __DIR__ . '/endpoints/chat.php'
 ];
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
