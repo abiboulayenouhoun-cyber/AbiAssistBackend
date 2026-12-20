@@ -3,7 +3,9 @@
 
 require_once __DIR__ . '/../../src/services/GeminiService.php';
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+$method = $_SERVER['REQUEST_METHOD'];
+
+if ($method !== 'POST') {
     jsonResponse(405, [
         'success' => false,
         'message' => 'Methode non autorisee.'
@@ -12,7 +14,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 try {
 
-    // Aucun JWT obligatoire pour le chat.
+    // Vérifier l'utilisateur connecté grâce au JWT.
+    $uid = AuthMiddleware::getUserId();
+
     $body = getJsonBody();
 
     // Vérifier le message.
@@ -28,11 +32,11 @@ try {
     if (mb_strlen($message) > 5000) {
         jsonResponse(422, [
             'success' => false,
-            'message' => 'Message trop long.'
+            'message' => 'Message trop long (5000 caractères maximum).'
         ]);
     }
 
-    // Historique facultatif : deux derniers échanges.
+    // Récupérer les deux derniers échanges maximum.
     $history = $body['history'] ?? [];
 
     if (!is_array($history)) {
@@ -44,6 +48,7 @@ try {
 
     $history = array_slice($history, -4);
 
+    // Appeler Gemini.
     $gemini = new GeminiService();
 
     $reply = $gemini->generateReply($message, $history);
